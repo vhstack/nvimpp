@@ -28,6 +28,27 @@ Für eine Konfigurationssammlung gilt:
 - Dashboard: in Fenstern unter 52 Spalten ein kompaktes Logo und zweizeiliger
   Footer, auch nach Größenänderung
 
+## [1.5.5] — 2026-11-12
+
+### Behoben
+
+- `gitsigns`: unter NVim 0.10 auf Commit `3123632` festgenagelt. Ab
+  `5eb287f` setzt gitsigns NVim 0.11 voraus und bricht unter 0.10 beim
+  Öffnen jeder Datei in einem Git-Repo mit `opt: expected table, got string`
+  ab. Ab NVim 0.11 folgt gitsigns weiter dem `main`-Branch. Bestehende
+  0.10-Installationen: nach dem Update einmal `:Lazy sync`
+
+## [1.5.4] — 2026-10-13
+
+### Behoben
+
+- `catppuccin`: auf Tag `v1.10.0` festgenagelt (`name = "catppuccin"`,
+  `priority = 1000`). Der aktuelle `main`-Stand des Themes ruft unter
+  NVim 0.12 ungeprüft `vim.pack.get` auf und bricht auf Builds ohne
+  `vim.pack` beim Start mit `attempt to index field 'pack'` ab. Bestehende
+  Installationen: nach dem Update einmal `:Lazy clean`, damit das alte
+  Plugin-Verzeichnis `lazy/nvim` entfernt wird
+
 ## [1.5.3] — 2026-09-04
 
 ### Geändert
