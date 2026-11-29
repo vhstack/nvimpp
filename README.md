@@ -258,6 +258,7 @@ Diese Übersicht hilft dir, schnell die wichtigsten Befehle zu finden und zu nut
 | `<leader>n`  | Zeilennummern umschalten              |
 | `<leader>w`  | Datei speichern                       |
 | `<leader>x`  | Buffer schließen                      |
+| `<leader>q`  | Neovim beenden                        |
 | `<leader>s`  | Buffer nach Tabs sortieren            |
 | `<leader>h`  | Wort oder Auswahl farblich markieren  |
 | `<leader>H`  | Alle Markierungen zurücksetzen        |

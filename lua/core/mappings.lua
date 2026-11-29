@@ -98,6 +98,7 @@ vim.keymap.set('n', '<leader>H', functions.DisableAllHighlights, opts)
 -- Andere
 vim.keymap.set('n', '<leader>w', ':w<CR>', opts)
 vim.keymap.set('n', '<leader>x', ':BufferLinePickClose<CR>', opts)
+vim.keymap.set('n', '<leader>q', ':qa<CR>', opts)
 vim.keymap.set('n', '<leader>s', ':BufferLineSortByTabs<CR>', opts)
 
 -- Tabs

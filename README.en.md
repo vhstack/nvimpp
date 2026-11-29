@@ -264,6 +264,7 @@ The mappings are set up in Lua and cover a variety of features, from navigation 
 |`<leader>n` | Toggle line numbers |
 |`<leader>w` | Save file |
 |`<leader>x` | Close buffer |
+|`<leader>q` | Quit Neovim |
 |`<leader>s` | Sort buffers by tabs |
 |`<leader>h` | Highlight word or selection |
 |`<leader>H` | Clear all highlights |

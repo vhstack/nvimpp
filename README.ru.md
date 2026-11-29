@@ -248,6 +248,7 @@ mv ~/.config/nvim/lua/custom/_postload.lua ~/.config/nvim/lua/custom/postload.lu
 | `<leader>n`     | Переключить номера строк              |
 | `<leader>w`     | Сохранить файл                        |
 | `<leader>x`     | Закрыть буфер                         |
+| `<leader>q`     | Выйти из Neovim                       |
 | `<leader>s`     | Сортировать буферы по вкладкам        |
 | `<leader>h`     | Подсветить слово или выделение        |
 | `<leader>H`     | Сбросить все подсветки                |

@@ -8,6 +8,26 @@ Für eine Konfigurationssammlung gilt:
 - **minor** — neue Funktionen, abwärtskompatibel
 - **patch** — Fehlerbehebungen, Feinschliff
 
+## [1.6.0] — 2026-11-29
+
+### Neu
+
+- `<leader>q` beendet Neovim (`:qa`); bei ungespeicherten Änderungen bricht es
+  mit Hinweis ab und verwirft nichts
+
+### Geändert
+
+- Dashboard im Stil von vhstack.github.io: `NVIM` blau, `++` und Direkttasten
+  peach, Schatten des Logos in gedecktem Ton; unter dem Logo nur noch die
+  Version
+- Dashboard: Footer einzeilig mit Startzeit (ganze ms), Plugin-Anzahl und
+  `vhstack.github.io`
+- Dashboard: Leader-Kürzel linksbündig, neuer Eintrag `Quit` (`SPC q` / `q`)
+- Dashboard: Farben der Website bei dunklem Catppuccin, dieselben Rollen mit
+  Latte-Tönen bei hellem; andere Farbschemata behalten ihre eigenen Farben
+- Dashboard: in Fenstern unter 52 Spalten ein kompaktes Logo und zweizeiliger
+  Footer, auch nach Größenänderung
+
 ## [1.5.3] — 2026-09-04
 
 ### Geändert

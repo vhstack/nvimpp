@@ -24,6 +24,7 @@ wk.add(
     { "<leader>tv", desc = "Vertical Terminal", icon = {icon="", color="white"}},
     { "<leader>w", desc = "Save Buffer", icon = {icon ="󰆓", color = "azure"}},
     { "<leader>x", desc = "Close Buffer", icon ={icon = "", color = "red"}},
+    { "<leader>q", desc = "Quit", icon ={icon = "󰈆", color = "red"}},
     { "<leader>s", desc = "Sort Buffers", icon ={icon = "", color = "blue"}},
     { "<leader>n", desc = "Linenumber", icon ={icon = "", color = "blue"}},
     { "<leader>T", desc = "Transparency", icon ={icon = "", color = "blue"}},
