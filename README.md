@@ -75,7 +75,12 @@ Fans von hellen Themes können nutzen:
 
 1. **Voraussetzungen installieren:** Neovim ≥ 0.10 (0.11+ wird automatisch erkannt), ripgrep und clangd
    ```sh
-   sudo apt install neovim ripgrep clangd
+   sudo apt install ripgrep clangd
+   # Neovim: apt liefert oft zu alte Versionen (Ubuntu 24.04: 0.9.5), daher das offizielle Release
+   mkdir -p ~/.local/opt ~/.local/bin
+   curl -L https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz | tar xz -C ~/.local/opt
+   ln -sf ~/.local/opt/nvim-linux-x86_64/bin/nvim ~/.local/bin/nvim
+   # arm64: nvim-linux-arm64 statt nvim-linux-x86_64 · macOS: brew install neovim ripgrep llvm
    ```
 2. **Repository klonen & Git-Verzeichnis entfernen:**
    ```sh
@@ -89,6 +94,8 @@ Fans von hellen Themes können nutzen:
 # Optional: Um clangd zu installieren, öffne Neovim und führe folgenden Befehl aus:
 :MasonInstall clangd cmake-language-server
 ```
+
+`tree-sitter-cli` (Syntax-Highlighting ab Neovim 0.11) installiert nvimpp beim ersten Start automatisch über Mason; alternativ `brew install tree-sitter-cli` oder die Datei aus den [tree-sitter-Releases](https://github.com/tree-sitter/tree-sitter/releases) nach `~/.local/bin`.
 
 ## 🖥️ Terminal-Schriftart
 Es wird empfohlen, einen Nerd Font zu installieren, um eine optimale Darstellung von Symbolen und Glyphen im Terminal zu gewährleisten.

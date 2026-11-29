@@ -77,7 +77,12 @@ You can use `catppuccin-latte` (a light variant of Catppuccin) or install other 
 1. **Install the prerequisites:** Neovim ≥ 0.10 (0.11+ is detected automatically), ripgrep and clangd
 
     ```sh
-    sudo apt install neovim ripgrep clangd
+    sudo apt install ripgrep clangd
+    # Neovim: apt often ships too old versions (Ubuntu 24.04: 0.9.5), so use the official release
+    mkdir -p ~/.local/opt ~/.local/bin
+    curl -L https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz | tar xz -C ~/.local/opt
+    ln -sf ~/.local/opt/nvim-linux-x86_64/bin/nvim ~/.local/bin/nvim
+    # arm64: nvim-linux-arm64 instead of nvim-linux-x86_64 · macOS: brew install neovim ripgrep llvm
     ```
 
 2. **Clone the repository & remove the Git directory:**
@@ -94,6 +99,8 @@ Optional: To install `clangd`, open Neovim and run:
 ```vim
 :MasonInstall clangd cmake-language-server
 ```
+
+`tree-sitter-cli` (syntax highlighting on Neovim 0.11+) is installed automatically via Mason on first start; alternatively `brew install tree-sitter-cli` or the binary from the [tree-sitter releases](https://github.com/tree-sitter/tree-sitter/releases) in `~/.local/bin`.
 
 ## 🖥️ Terminal Font
 

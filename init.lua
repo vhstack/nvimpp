@@ -2,6 +2,14 @@
 -- Author: Viktor Herzog
 -- GitHub: https://github.com/vhstack/nvimpp
 
+-- Ältere Neovim-Versionen sauber abweisen statt mit Plugin-Fehlern abzustürzen
+if vim.fn.has('nvim-0.10') == 0 then
+	local v = vim.version()
+	vim.api.nvim_echo({ { string.format('nvimpp requires Neovim >= 0.10 (found %d.%d.%d), '
+		.. 'see https://github.com/vhstack/nvimpp#-installation', v.major, v.minor, v.patch), 'WarningMsg' } }, true, {})
+	return
+end
+
 -- Color Scheme
 -- Catppuchin Themes: catppuccin, catppuccin-latte, catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha
 -- Andere Themen: kanagawa,onedark,glowbeam

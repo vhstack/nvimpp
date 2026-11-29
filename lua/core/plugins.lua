@@ -54,6 +54,9 @@ require("lazy").setup({
 	{
 		'nvim-treesitter/nvim-treesitter',
 		branch = vim.fn.has('nvim-0.11') == 1 and 'main' or 'master',
+		-- main verlangt ab c82bf96f NVim 0.12: unter 0.11 letzten passenden Commit nehmen
+		commit = (vim.fn.has('nvim-0.11') == 1 and vim.fn.has('nvim-0.12') == 0)
+			and "90cd6580e720caedacb91fdd587b747a6e77d61f" or nil,
 		lazy = false,
 		build = function()
 			-- master: :TSUpdate existiert, main: install() wird anders gehandhabt
@@ -191,7 +194,7 @@ require("lazy").setup({
 	-- Dashboard
 	{
         'nvimdev/dashboard-nvim',
-		commit = "63e83ad",
+		commit = "f787e3462c2ee2b6117b17c1aa4ddf66cb6f57fe",
         event = 'VimEnter',
         dependencies = {{'nvim-tree/nvim-web-devicons'}}
     }, 

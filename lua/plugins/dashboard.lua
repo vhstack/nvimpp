@@ -140,19 +140,11 @@ local keymap_width = 0
 for _, b in ipairs(buttons) do keymap_width = math.max(keymap_width, #b.keymap) end
 for _, b in ipairs(buttons) do b.keymap = b.keymap .. (' '):rep(keymap_width - #b.keymap) end
 
--- Farben exakt wie vhstack.github.io (Mocha-Hintergrund, Macchiato-Akzente);
--- hell dieselben Rollen mit Catppuccin Latte. Andere Farbschemata behalten ihre Gruppen
-local palettes = {
-	dark  = { text = '#cad3f5', subtext = '#b8c0e0', blue = '#8aadf4', peach = '#f5a97f',
-	          blue_shadow = '#4f5e87', peach_shadow = '#7f5d52' },
-	light = { text = '#4c4f69', subtext = '#6c6f85', blue = '#1e66f5', peach = '#fe640b',
-	          blue_shadow = '#7ca5f5', peach_shadow = '#f7a374' },
-}
-
+-- Farben wie vhstack.github.io (siehe core/palette.lua), sonst Gruppen des Farbschemas
 local function set_hl()
 	local hl = vim.api.nvim_set_hl
-	local site = palettes[vim.o.background]
-	if (vim.g.colors_name or ''):match('^catppuccin') and site then
+	local site = require('core.palette').get()
+	if site then
 		hl(0, 'DashboardHeader',   { fg = site.blue, bold = true })
 		hl(0, 'DashboardFooter',   { fg = site.subtext })
 		hl(0, 'DashboardShortCut', { fg = site.subtext })

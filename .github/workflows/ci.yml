@@ -3,21 +3,34 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Wöchentlich: Plugins ohne festen Commit können jederzeit brechen
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 jobs:
-  headless-start:
+  smoke:
+    name: smoke (nvim ${{ matrix.nvim }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 0.9.5 (Ubuntu 24.04) muss sauber abgewiesen werden, ab 0.10 voll unterstützt
+        nvim: [v0.9.5, v0.10.4, v0.11.7, stable, nightly]
+    # nightly ist Frühwarnung und darf rot sein, ohne den Lauf zu blockieren
+    continue-on-error: ${{ matrix.nvim == 'nightly' }}
     steps:
       - uses: actions/checkout@v4
       - uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
-          version: stable
-      - run: sudo apt-get install -y ripgrep
-      # Konfiguration als ~/.config/nvim einhaengen, Plugins per lazy.nvim
-      # synchronisieren und einen Headless-Start fehlerfrei durchlaufen.
+          version: ${{ matrix.nvim }}
+      # Voraussetzungen wie im README beschrieben
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep clangd
+      # Konfiguration als ~/.config/nvim einhängen, Plugins synchronisieren (nicht unter 0.9)
       - run: |
           mkdir -p ~/.config
           ln -s "$GITHUB_WORKSPACE" ~/.config/nvim
-          nvim --headless "+Lazy! sync" +qa
-          nvim --headless +qa
+      - if: matrix.nvim != 'v0.9.5'
+        run: nvim --headless "+Lazy! sync" +qa
+      - run: bash tests/run.sh

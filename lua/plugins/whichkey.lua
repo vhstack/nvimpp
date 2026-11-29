@@ -17,11 +17,11 @@ wk.add(
     { "<leader>fh", desc = "Find Help", icon = {icon="", color="cyan"} },
     { "<leader>h", desc = "Highlight", icon = {icon="󰙒", color="yellow"} },
     { "<leader>h", desc = "Highlight", icon = {icon="󰙒", color="yellow"}, mode = "v" },
-    { "<leader>H", desc = "No Highlights", icon = {icon="󰷙", color="white"} },
-    { "<leader>t", group = "Terminal", icon = {icon="", color="grau"}},
-    { "<leader>tf", desc = "Float Terminal", icon = {icon="", color="white"}},
-    { "<leader>th", desc = "Horizontal Terminal", icon = {icon="", color="white"}},
-    { "<leader>tv", desc = "Vertical Terminal", icon = {icon="", color="white"}},
+    { "<leader>H", desc = "No Highlights", icon = {icon="󰷙", color="grey"} },
+    { "<leader>t", group = "Terminal", icon = {icon="", color="grey"}},
+    { "<leader>tf", desc = "Float Terminal", icon = {icon="", color="grey"}},
+    { "<leader>th", desc = "Horizontal Terminal", icon = {icon="", color="grey"}},
+    { "<leader>tv", desc = "Vertical Terminal", icon = {icon="", color="grey"}},
     { "<leader>w", desc = "Save Buffer", icon = {icon ="󰆓", color = "azure"}},
     { "<leader>x", desc = "Close Buffer", icon ={icon = "", color = "red"}},
     { "<leader>q", desc = "Quit", icon ={icon = "󰈆", color = "red"}},
@@ -75,3 +75,19 @@ wk.add(
   }
 )
 end
+
+-- Farben wie im Dashboard: Taste peach, Gruppe und Icons blau, Pfeil gedämpft
+local function set_hl()
+	local site = require('core.palette').get()
+	if not site then return end
+	local hl = vim.api.nvim_set_hl
+	hl(0, 'WhichKey',          { fg = site.peach, bold = true })
+	hl(0, 'WhichKeyGroup',     { fg = site.blue })
+	hl(0, 'WhichKeyDesc',      { fg = site.text })
+	hl(0, 'WhichKeySeparator', { fg = site.subtext })
+	for _, color in ipairs({ '', 'Azure', 'Blue', 'Cyan', 'Green', 'Grey', 'Orange', 'Purple', 'Red', 'Yellow' }) do
+		hl(0, 'WhichKeyIcon' .. color, { fg = site.blue })
+	end
+end
+set_hl()
+vim.api.nvim_create_autocmd('ColorScheme', { callback = set_hl })

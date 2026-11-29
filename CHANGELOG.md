@@ -8,6 +8,36 @@ Für eine Konfigurationssammlung gilt:
 - **minor** — neue Funktionen, abwärtskompatibel
 - **patch** — Fehlerbehebungen, Feinschliff
 
+## [1.6.1] — 2026-11-29
+
+### Behoben
+
+- `nvim-treesitter`: unter NVim 0.11 auf Commit `90cd658` festgenagelt. Ab
+  `c82bf96f` verlangt `main` NVim 0.12 und bricht unter 0.11 mit
+  `attempt to index field 'list'` ab, ohne Syntax-Highlighting
+- Erster Start unter NVim 0.11+: Parser werden erst gebaut, wenn Mason das
+  `tree-sitter-cli` installiert hat, statt mit sechs Fehlermeldungen zu
+  scheitern; ein zu altes CLI im PATH (z. B. 0.20.x aus apt) wird erkannt
+- NVim < 0.10 (z. B. 0.9.5 aus apt unter Ubuntu 24.04): ein Hinweis auf die
+  Mindestversion statt Absturz in `lsp-progress.nvim`; Plugins bleiben aus
+- README: Neovim über das offizielle Release statt `apt install neovim`
+- `dashboard-nvim` von `63e83ad` auf `f787e34`: nutzt `vim.validate` in der
+  zur NVim-Version passenden Form (alte Form entfällt mit NVim 1.0), läuft
+  wieder unter 0.10
+
+- `which-key`: ungültige Icon-Farben `grau` und `white` durch `grey` ersetzt
+
+### Geändert
+
+- `which-key` in den Dashboard-Farben (bei Catppuccin): Tasten peach, Gruppen
+  und Icons blau, Pfeil gedämpft; Palette gemeinsam in `core/palette.lua`
+
+### Neu
+
+- Rauchtest `tests/run.sh` (Start, Dashboard, C++-Datei im Git-Repo); CI
+  prüft damit NVim 0.9 (Abweisung), 0.10, 0.11, stable und nightly, auch
+  wöchentlich
+
 ## [1.6.0] — 2026-11-29
 
 ### Neu

@@ -72,7 +72,12 @@ curl -sL https://raw.githubusercontent.com/vhstack/vhstack/main/install.sh | bas
 
 1. **Установите зависимости:** Neovim ≥ 0.10 (0.11+ определяется автоматически), ripgrep и clangd
    ```sh
-   sudo apt install neovim ripgrep clangd
+   sudo apt install ripgrep clangd
+   # Neovim: в apt часто слишком старая версия (Ubuntu 24.04: 0.9.5), поэтому официальный релиз
+   mkdir -p ~/.local/opt ~/.local/bin
+   curl -L https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz | tar xz -C ~/.local/opt
+   ln -sf ~/.local/opt/nvim-linux-x86_64/bin/nvim ~/.local/bin/nvim
+   # arm64: nvim-linux-arm64 вместо nvim-linux-x86_64 · macOS: brew install neovim ripgrep llvm
    ```
 2. **Клонируйте репозиторий и удалите папку .git:**
    ```sh
@@ -86,6 +91,8 @@ curl -sL https://raw.githubusercontent.com/vhstack/vhstack/main/install.sh | bas
 # Опционально: чтобы установить clangd, откройте Neovim и выполните:
 :MasonInstall clangd cmake-language-server
 ```
+
+`tree-sitter-cli` (подсветка синтаксиса начиная с Neovim 0.11) nvimpp устанавливает автоматически через Mason при первом запуске; либо `brew install tree-sitter-cli`, либо файл из [релизов tree-sitter](https://github.com/tree-sitter/tree-sitter/releases) в `~/.local/bin`.
 
 ## 🖥️ Шрифт терминала
 Рекомендуется установить Nerd-шрифт для оптимального отображения символов и глифов в терминале.
